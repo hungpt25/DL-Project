@@ -24,3 +24,52 @@ class ScaledDotProductAttention(nn.Module):
         output = dropped_weights @ V
 
         return output, attention_weights
+    
+    
+class MultiHeadAttention(nn.Module):
+    def __init__(self, d_model, num_heads, dropout=0.1):
+        super().__init__()
+        self.dropout = nn.Dropout(dropout)
+
+        assert d_model % num_heads == 0
+
+        self.d_model = d_model
+        self.num_heads = num_heads
+        self.d_k = d_model // num_heads
+
+        # 1. Define Linear projections
+        self.W_Q = nn.Linear(d_model, d_model)
+        self.W_K = nn.Linear(d_model, d_model)
+        self.W_V = nn.Linear(d_model, d_model)
+
+        # 2. Scaled Dot-Product Attention
+        self.attention = ScaledDotProductAttention(dropout)
+
+        # 3. Final projection
+        self.W_O = nn.Linear(d_model, d_model)
+        
+    def forward(self, X):
+        B, L, _ = X.shape
+        
+        #Projection & Reshape & Transpose
+        Q = self.W_Q(X).reshape(B, L, self.num_heads, self.d_k).transpose(1, 2)
+        K = self.W_Q(X).reshape(B, L, self.num_heads, self.d_k).transpose(1, 2)
+        V = self.W_Q(X).reshape(B, L, self.num_heads, self.d_k).transpose(1, 2)
+        
+        #Scaled-dot Product 
+        output, attention_weights = self.attention.forward(Q, K, V)
+        
+        #Concatenate
+        output = output.transpose(1, 2).contiguous().reshape(B, L, self.d_model)
+        
+        #Final Linear transform
+        output = self.W_O(output)
+        
+        return output, attention_weights
+        
+        
+        
+        
+        
+        
+        
