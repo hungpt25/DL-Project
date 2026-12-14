@@ -1,5 +1,4 @@
 import torch
-import numpy as np
 import torch.nn as nn
 import math
 
@@ -48,23 +47,37 @@ class MultiHeadAttention(nn.Module):
         # 3. Final projection
         self.W_O = nn.Linear(d_model, d_model)
         
-    def forward(self, X):
-        B, L, _ = X.shape
-        
-        #Projection & Reshape & Transpose
-        Q = self.W_Q(X).reshape(B, L, self.num_heads, self.d_k).transpose(1, 2)
-        K = self.W_Q(X).reshape(B, L, self.num_heads, self.d_k).transpose(1, 2)
-        V = self.W_Q(X).reshape(B, L, self.num_heads, self.d_k).transpose(1, 2)
-        
-        #Scaled-dot Product 
-        output, attention_weights = self.attention.forward(Q, K, V)
-        
-        #Concatenate
-        output = output.transpose(1, 2).contiguous().reshape(B, L, self.d_model)
-        
-        #Final Linear transform
+    def forward(self, Q, K, V, mask=None):
+        B, Lq, _ = Q.shape
+        _, Lk, _ = K.shape
+
+        # 1. Linear projections
+        Q = self.W_Q(Q)
+        K = self.W_K(K)
+        V = self.W_V(V)
+
+        # 2. Split heads
+        Q = Q.reshape(B, Lq, self.num_heads, self.d_k)
+        K = K.reshape(B, Lk, self.num_heads, self.d_k)
+        V = V.reshape(B, Lk, self.num_heads, self.d_k)
+
+        # 3. Transpose
+        Q = Q.transpose(1, 2)
+        K = K.transpose(1, 2)
+        V = V.transpose(1, 2)
+
+        # 4. Scaled Dot-Product Attention
+        output, attention_weights = self.attention(
+            Q, K, V, mask
+        )
+
+        # 5. Concatenate heads
+        output = output.transpose(1, 2).contiguous()
+        output = output.reshape(B, Lq, self.d_model)
+
+        # 6. Final projection
         output = self.W_O(output)
-        
+
         return output, attention_weights
         
         
