@@ -54,3 +54,8 @@ desktop.ini
 # =========================
 outputs/
 logs/
+# =========================
+# IDE and raw data
+# =========================
+.idea/
+data/multi30k/
