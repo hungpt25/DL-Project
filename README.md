@@ -15,9 +15,20 @@ Reproducing Transformer from scratch và so sánh với Seq2Seq Bahdanau Attenti
 
 - Batch: `[batch_size, seq_len]`
 - `PAD=0, UNK=1, BOS=2, EOS=3` (import từ `data.dataset`)
+- Vocab size (đã gồm 4 token đặc biệt): `src_vocab_size = 5898` (Anh), `tgt_vocab_size = 7882` (Đức). Trong code dùng `len(src_vocab)`, `len(tgt_vocab)`, không ghi cứng
+- Độ dài câu tối đa: 47 token (đã gồm `<bos>`, `<eos>`), nên Positional Encoding đặt `max_len=100`
 - Model: `model(src, tgt_input)` trả về logits `[batch_size, tgt_len, vocab_size]`
 - Mask: `True` = bị che
 - Attention trả về `(output, attention_weights)`
+
+## Vocabulary
+
+`data/vocab_en.json` (5898 từ) và `data/vocab_de.json` (7882 từ) là bản vocabulary chuẩn của nhóm, gồm cả 4 token đặc biệt. Hướng dịch: Anh -> Đức.
+
+- Xây từ tập train, `min_freq=2`, tokenize bằng chữ thường + regex (`data/preprocessing.py`).
+- **Không tự tạo lại** hai file này, và không đổi cách tokenize hay `min_freq` khi chưa báo Member 4. Id lệch sẽ làm checkpoint đã train dùng sai.
+- Đọc vocab: `Vocabulary.load("data/vocab_en.json")`. Lấy kích thước bằng `len(src_vocab)`, `len(tgt_vocab)`.
+- Chi tiết các bước tiền xử lý: `dataPreprocessing.txt`.
 
 ## Cài đặt và chạy test
 
