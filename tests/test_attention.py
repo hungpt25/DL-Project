@@ -1,6 +1,11 @@
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+
 import torch
-from ..models.attention import ScaledDotProductAttention, MultiHeadAttention
 import masking
+from models.attention import ScaledDotProductAttention, MultiHeadAttention
 
 def test_scaled_dot_product_attention():
     B, H, Lq, Lk, d_k = 2, 8, 5, 5, 64
