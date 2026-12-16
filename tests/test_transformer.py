@@ -173,7 +173,15 @@ def test_transformer_builds_from_yaml_config():
     with open(CONFIG_PATH, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
-    model = Transformer(src_vocab_size=50, tgt_vocab_size=60, **cfg["model"])
+    assert {"data", "model", "training"}.issubset(cfg)
+    assert 0 < cfg["training"]["warmup_steps"] <= 1500
+
+    model = Transformer(
+        src_vocab_size=50,
+        tgt_vocab_size=60,
+        pad_idx=PAD_IDX,
+        **cfg["model"],
+    )
     src = torch.tensor([[BOS_IDX, 5, 6, EOS_IDX]])
     tgt_input = torch.tensor([[BOS_IDX, 8, 9]])
     logits = model(src, tgt_input)

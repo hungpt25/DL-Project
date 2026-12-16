@@ -23,5 +23,5 @@ training:
   weight_decay: 0.0001
   clip_grad: 1.0
   label_smoothing: 0.1
-  warmup_steps: 4000
+  warmup_steps: 1000
   seed: 42
