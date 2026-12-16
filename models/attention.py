@@ -26,15 +26,15 @@ class ScaledDotProductAttention(nn.Module):
     
     
 class MultiHeadAttention(nn.Module):
-    def __init__(self, d_model, num_heads, dropout=0.1):
+    def __init__(self, d_model, n_heads, dropout=0.1):
         super().__init__()
         self.dropout = nn.Dropout(dropout)
 
-        assert d_model % num_heads == 0
+        assert d_model % n_heads == 0
 
         self.d_model = d_model
-        self.num_heads = num_heads
-        self.d_k = d_model // num_heads
+        self.n_heads = n_heads
+        self.d_k = d_model // n_heads
 
         # 1. Define Linear projections
         self.W_Q = nn.Linear(d_model, d_model)
