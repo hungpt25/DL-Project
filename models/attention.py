@@ -57,9 +57,9 @@ class MultiHeadAttention(nn.Module):
         V = self.W_V(V)
 
         # 2. Split heads
-        Q = Q.reshape(B, Lq, self.num_heads, self.d_k)
-        K = K.reshape(B, Lk, self.num_heads, self.d_k)
-        V = V.reshape(B, Lk, self.num_heads, self.d_k)
+        Q = Q.reshape(B, Lq, self.n_heads, self.d_k)
+        K = K.reshape(B, Lk, self.n_heads, self.d_k)
+        V = V.reshape(B, Lk, self.n_heads, self.d_k)
 
         # 3. Transpose
         Q = Q.transpose(1, 2)
