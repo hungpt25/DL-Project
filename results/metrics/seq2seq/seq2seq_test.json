@@ -1,0 +1,13 @@
+{
+  "model": "seq2seq",
+  "split": "test",
+  "checkpoint": "/kaggle/working/dl_topic39/ckpt/seq2seq/best.pt",
+  "epoch": 20,
+  "params": 13512394,
+  "bleu": 33.43554990711181,
+  "loss": 1.6320004154397942,
+  "ppl": 5.1140947341918945,
+  "num_sentences": 1000,
+  "infer_seconds": 3.7425849437713623,
+  "infer_ms_per_sentence": 3.7425849437713623
+}

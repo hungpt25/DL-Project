@@ -1,0 +1,13 @@
+{
+  "model": "transformer",
+  "split": "test",
+  "checkpoint": "/kaggle/working/dl_topic39/ckpt/transformer/best.pt",
+  "epoch": 19,
+  "params": 9507018,
+  "bleu": 35.707366823975335,
+  "loss": 1.5294345672269687,
+  "ppl": 4.615566253662109,
+  "num_sentences": 1000,
+  "infer_seconds": 3.0433645248413086,
+  "infer_ms_per_sentence": 3.0433645248413086
+}
