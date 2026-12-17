@@ -30,7 +30,10 @@ class MultiHeadAttention(nn.Module):
         super().__init__()
         self.dropout = nn.Dropout(dropout)
 
-        assert d_model % n_heads == 0
+        if d_model % n_heads != 0:
+            raise ValueError(
+                f"d_model ({d_model}) phải chia hết cho n_heads ({n_heads})"
+            )
 
         self.d_model = d_model
         self.n_heads = n_heads
